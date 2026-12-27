@@ -119,11 +119,38 @@ Writes allow and ask rules into `opencode.json` (your file is saved as
 run freely; everything else asks. Edit the lists at the top of the script to
 suit your machine, and run it again.
 
+## Platforms
+
+The skill scripts run on Windows, macOS and Linux. They pick what each system
+has:
+
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| Reading and merging PDFs | `pymupdf` package | built into macOS | `pymupdf` package |
+| Making a PDF, calculating formulas | LibreOffice | LibreOffice | LibreOffice |
+| Rendering a diagram to PNG | Chrome or Edge | Chrome, Edge, Chromium or Brave; without one, the built-in macOS renderer | Chrome, Chromium, Edge or Brave |
+| Word, Excel, PowerPoint, memory, recall | nothing extra | nothing extra | nothing extra |
+
+Where a machine has `python3` and no `python` command (most Macs and Linux
+systems), the installer rewrites the commands in the installed instructions to
+say `python3`.
+
+On a Mac, set `DIAGRAM_NO_BROWSER=1` if you never want the diagram skill to
+start a browser; it then uses the built-in renderer.
+
+To check everything on your own machine:
+
+```bash
+python tests/smoke.py
+```
+
+It runs every script in a throwaway folder and reports each step as ok, SKIP
+(an optional program is missing) or FAIL. Status: run in full on Windows 11
+and macOS; on Linux it runs in this repository's GitHub Actions check
+(`.github/workflows/smoke.yml`) on every push.
+
 ## Notes
 
-- The skills call their scripts as `python ~/.config/opencode/skills/...`. If
-  your system only has `python3`, add an alias or adjust the paths in the
-  `SKILL.md` files.
 - `remember` keeps its index in `~/memories/memories.jsonl` and notes in
   `~/notes/`. Both are plain text.
 - Nothing in this kit sends data anywhere. Web fetches and searches made by

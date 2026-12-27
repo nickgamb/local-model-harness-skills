@@ -15,7 +15,7 @@ numbered lists nested up to four deep, tables (with `:---`, `:---:`, `---:`
 column alignment), fenced code blocks, `>` quotes, `---` rules, and:
 
 - `![What it shows](chart.png)` on a line of its own: an image. PNG, JPEG or
-  GIF from this PC, path relative to the Markdown file. Not SVG, not a web
+  GIF on this machine, path relative to the Markdown file. Not SVG, not a web
   address. For a diagram, render the SVG to PNG first (`diagrams` skill).
 - `\pagebreak` on a line of its own: start a new page.
 

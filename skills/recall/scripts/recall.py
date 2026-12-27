@@ -17,7 +17,7 @@ import os
 import sqlite3
 import sys
 
-DB = os.path.expanduser("~/.local/share/opencode/opencode.db")
+DB = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "opencode", "opencode.db")
 
 if sys.platform == "win32" and not sys.flags.utf8_mode:      # Windows: read and print UTF-8, not the legacy code page
     import subprocess as _sp

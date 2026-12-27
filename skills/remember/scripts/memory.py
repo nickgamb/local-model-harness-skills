@@ -26,7 +26,7 @@ HOME = os.path.expanduser("~")
 PY = "python" if sys.platform == "win32" else "python3"
 INDEX = os.path.join(HOME, "memories", "memories.jsonl")
 NOTES = os.path.join(HOME, "notes")
-DB = os.path.join(HOME, ".local/share/opencode/opencode.db")
+DB = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local", "share"), "opencode", "opencode.db")
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECALL = os.path.join(os.path.dirname(os.path.dirname(HERE)), "recall", "scripts", "recall.py")
 

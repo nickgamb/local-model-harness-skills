@@ -41,7 +41,8 @@ for base in bases:
     for rel in ("recall/scripts/recall.py", "remember/scripts/memory.py", "documents/scripts/extract.py",
                 "documents/scripts/make.py", "documents/scripts/edit.py", "documents/scripts/pdftool.py",
                 "diagrams/scripts/diagram.py"):
-        scripts.append(f"python {base}/.config/opencode/skills/{rel} *")
+        for py in ("python", "python3"):
+            scripts.append(f"{py} {base}/.config/opencode/skills/{rel} *")
 ALLOW = ["ls *", "ls", "pwd", "cd *", "cat *", "head *", "tail *", "wc *", "grep *", "date *", "date",
          "which *", "file *", "stat *", "du *", "df *", "sort *", "uniq *", "cut *", "tr *", "echo *",
          "git status *", "git status", "git log *", "git diff *", "git show *", "git rev-parse *", "git remote -v"] + scripts

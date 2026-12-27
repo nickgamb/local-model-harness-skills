@@ -42,6 +42,28 @@ def put_skill(name, dest):
     print(f"  skill {name:<13} -> {dst}" + (f"  (earlier version kept as {os.path.basename(copy)})" if copy else ""))
 
 
+def use_python3(dest):
+    """Where this machine has python3 but no `python`, say python3 in the installed instructions."""
+    if shutil.which("python") or not shutil.which("python3"):
+        return
+    import re
+    changed = 0
+    for folder, _, names in os.walk(dest):
+        if ".bak-" in folder:
+            continue
+        for n in names:
+            if n.endswith(".md") and ".bak-" not in n:
+                p = os.path.join(folder, n)
+                text = open(p, encoding="utf-8").read()
+                new = re.sub(r"\bpython (?=~/\.config/opencode/)", "python3 ", text)
+                if new != text:
+                    with open(p, "w", encoding="utf-8", newline="\n") as f:
+                        f.write(new)
+                    changed += 1
+    if changed:
+        print(f"  this machine has python3 and no `python`: the commands in {changed} instruction files now say python3")
+
+
 def add_contested(dest):
     """Append the contested-topics section to AGENTS.md, or create the file with it."""
     path = os.path.join(dest, "AGENTS.md")
@@ -86,11 +108,13 @@ def main():
     if a.contested:
         add_contested(dest)
         put_skill("research", dest)
+        use_python3(dest)
         print("\nDone. Start a new OpenCode session; the instruction applies from the next session on.")
         return
     if a.skills:
         for s in a.skills:
             put_skill(s, dest)
+        use_python3(dest)
         print("\nDone. Start a new OpenCode session to pick the skills up.")
         return
 
@@ -104,6 +128,7 @@ def main():
         print("  Copy the sections you want across, or run: python install.py --contested")
     else:
         put_file(os.path.join(HERE, "AGENTS.md"), agents)
+    use_python3(dest)
     for d in ("notes", "memories"):
         os.makedirs(os.path.join(os.path.expanduser("~"), d), exist_ok=True)
     print("""

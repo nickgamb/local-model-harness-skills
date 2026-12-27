@@ -35,7 +35,7 @@ elif sys.platform == "darwin":
                 "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
                 "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser")
 else:
-    BROWSERS = tuple(p for p in (shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser", "microsoft-edge")) if p)
+    BROWSERS = tuple(p for p in (shutil.which(n) for n in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "microsoft-edge-stable", "brave-browser")) if p)
 
 
 def file_url(path):
@@ -110,6 +110,8 @@ def render(src, out, width):
     if height > 8000:
         height, width = 8000, max(1, round(8000 * w / h))
     browser = next((b for b in BROWSERS if os.path.exists(b)), None)
+    if os.environ.get("DIAGRAM_NO_BROWSER"):               # macOS only: use the built-in renderer and never start a browser
+        browser = None
     tmp = tempfile.mkdtemp(prefix="diagram-render-")
     try:
         if browser:
@@ -122,6 +124,7 @@ def render(src, out, width):
             try:
                 subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                                 "--no-default-browser-check", "--disable-extensions", "--disable-sync",
+                                "--use-mock-keychain", "--password-store=basic",   # never ask for the system keychain or wallet
                                 "--disable-background-networking", "--disable-component-update",
                                 "--host-resolver-rules=MAP * ~NOTFOUND", f"--user-data-dir={os.path.join(tmp, 'profile')}",
                                 "--force-device-scale-factor=1", f"--window-size={width},{height}",
