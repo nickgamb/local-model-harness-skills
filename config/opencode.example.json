@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/YOUR-MODEL-ID",
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 32000
+    }
+  },
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "My local model server",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "apiKey": "ANY-TEXT-IF-YOUR-SERVER-NEEDS-NO-KEY"
+      },
+      "models": {
+        "YOUR-MODEL-ID": {
+          "name": "My model",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "agents": {
+    "main": {
+      "description": "Default agent: research, writing and code, with the identity prompt in prompts/main.md.",
+      "mode": "primary",
+      "system": "{file:~/.config/opencode/prompts/main.md}"
+    },
+    "explore": {
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "default_agent": "main"
+}
