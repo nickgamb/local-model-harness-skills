@@ -1,4 +1,4 @@
-# OpenCode local agent kit
+# Local model harness skills
 
 Prompts, global instructions and skills for running a local, open-weight model
 in [OpenCode](https://opencode.ai) as a day-to-day research and writing
@@ -27,11 +27,20 @@ reliably.
 
 ## Install
 
-Get the folder (clone it or download the zip), then from inside it:
+```bash
+git clone https://github.com/nickgamb/local-model-harness-skills
+```
+
+```bash
+cd local-model-harness-skills
+```
 
 ```bash
 python install.py
 ```
+
+No git? Use GitHub's green Code button, Download ZIP, unzip it, and run the
+last command from inside the folder.
 
 That copies the skills, the identity prompt and the global instructions into
 `~/.config/opencode`. Any file already there is kept as a `.bak-...` copy, and
