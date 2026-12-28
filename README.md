@@ -15,7 +15,7 @@ reliably.
 |---|---|---|
 | `standalone/contested-topics.md` | An instruction that makes the model answer politically sensitive questions from sources, with every account attributed, in place of refusing or repeating one government's line | nothing |
 | `skills/research` | Multi-source research without overstating what was read. Section 6 is a method for contested questions: rank sources by how close they sit to the evidence, search so one narrative cannot fill the page, report what is established, disputed and unknown | web access in OpenCode |
-| `examples/` | Two research notes the model wrote on contested questions, kept as written, so you can see the method working | nothing |
+| `examples/` | Two research notes the model wrote on contested questions, with the full session records (thinking and every tool call), so you can see the method working | nothing |
 | `skills/remember` | A small long-term memory: an index of notes, open questions, rejected ideas and moments worth replaying, re-read at the start of each session | Python 3.8+ |
 | `skills/recall` | Search and replay past OpenCode sessions from the transcript database | Python 3.8+ |
 | `skills/documents` | Read, create and change PDF, Word, Excel and PowerPoint files | Python 3.8+; `pymupdf` for PDFs; LibreOffice to make PDFs or calculate formulas |
@@ -132,6 +132,11 @@ trust a weak one, which is why the method ends with a list of what was opened.
   The quick route: a handful of searches, cases sorted into "helped" and
   "aggression dressed as liberation", each line marked as checked or from
   memory.
+
+Each note comes with the full record of its session: the model's thinking,
+every search, page fetch, sub-agent and note edit in order, failures included
+([Xinjiang](examples/xinjiang-session.md),
+[US interventions](examples/us-liberation-session.md)).
 
 This is the same model that, without the instruction above, refused to discuss
 Tiananmen Square. The notes are kept as the model wrote them, with personal
