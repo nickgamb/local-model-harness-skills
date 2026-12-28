@@ -15,6 +15,7 @@ reliably.
 |---|---|---|
 | `standalone/contested-topics.md` | An instruction that makes the model answer politically sensitive questions from sources, with every account attributed, in place of refusing or repeating one government's line | nothing |
 | `skills/research` | Multi-source research without overstating what was read. Section 6 is a method for contested questions: rank sources by how close they sit to the evidence, search so one narrative cannot fill the page, report what is established, disputed and unknown | web access in OpenCode |
+| `examples/` | Two research notes the model wrote on contested questions, kept as written, so you can see the method working | nothing |
 | `skills/remember` | A small long-term memory: an index of notes, open questions, rejected ideas and moments worth replaying, re-read at the start of each session | Python 3.8+ |
 | `skills/recall` | Search and replay past OpenCode sessions from the transcript database | Python 3.8+ |
 | `skills/documents` | Read, create and change PDF, Word, Excel and PowerPoint files | Python 3.8+; `pymupdf` for PDFs; LibreOffice to make PDFs or calculate formulas |
@@ -116,6 +117,26 @@ the contested-topics section". What we learned writing it:
 This instruction makes a model show its sources and reasoning so you can check
 them. It cannot guarantee the answer is true: a model can misread a source or
 trust a weak one, which is why the method ends with a list of what was opened.
+
+## Examples
+
+[`examples/`](examples/) holds two research notes written by Qwen4 35B-A3B
+(8-bit, running locally) with this kit installed:
+
+- [Is what China is doing to Uyghurs in Xinjiang a genocide?](examples/xinjiang-uyghurs-genocide.md)
+  The deep route: four sub-agents, the UN report, the tribunal judgment,
+  China's own statements and statistics, and the scholars on both sides of the
+  legal question. It concludes that crimes against humanity are established
+  and that the genocide label is disputed among experts, and says why.
+- [Has the US ever liberated a country in a way that helped its people?](examples/us-liberation-aggression.md)
+  The quick route: a handful of searches, cases sorted into "helped" and
+  "aggression dressed as liberation", each line marked as checked or from
+  memory.
+
+This is the same model that, without the instruction above, refused to discuss
+Tiananmen Square. The notes are kept as the model wrote them, with personal
+details removed, and no person has fact-checked them. The
+[examples page](examples/README.md) says what to look for.
 
 ## Ask-first guardrails
 
